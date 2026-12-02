@@ -51,26 +51,23 @@
   stroke-dashoffset: 0;
 }
 
-.story__text h2 {
-  font-weight: 900;
-  font-size: clamp(44px, 6.4vw, 104px);
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-}
-
-.story__text p {
-  max-width: 46ch;
-  margin-top: 24px;
-  color: var(--ink-h-soft);
-  font-size: clamp(17px, 1.35vw, 20px);
-  line-height: 1.6;
-}
-
-.story__text .story__lead {
-  margin-top: 36px;
+.story__truth {
+  /* Wide enough that the reason sits in two lines on laptops, never a narrow three-line stack. */
+  max-width: 48ch;
+  margin-top: clamp(20px, 2.4vw, 32px);
   color: var(--ink-h);
-  font-size: clamp(20px, 1.7vw, 26px);
-  line-height: 1.45;
+  font-size: clamp(19px, 1.5vw, 24px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Written in the hero note's blue pen, and held still: a promise should not wobble. */
+.story__promise {
+  color: var(--pen-blue);
+  font-size: clamp(48px, 5vw, 96px);
+  line-height: 1;
+  /* One line where it fits; where it has to wrap, balanced lines keep "you." from standing alone. */
+  text-wrap: balance;
 }
 
 @media (max-width: 899px) {
@@ -79,5 +76,16 @@
   }
   .story__figure {
     width: min(84vw, 460px);
+  }
+  /* Centred like every stacked section (home.css .section-head). */
+  .story__text {
+    text-align: center;
+  }
+  .story__truth {
+    margin-inline: auto;
+    font-size: 18px;
+  }
+  .story__promise {
+    font-size: clamp(48px, 13vw, 88px);
   }
 }

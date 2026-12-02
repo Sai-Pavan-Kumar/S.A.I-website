@@ -26,7 +26,6 @@ export default function Board() {
   return (
     <section id="board" className="board" ref={scope} aria-labelledby="board-title">
       <div className="section-head board__head">
-        <span className="kicker-orb orb orb--prove" aria-hidden="true" />
         <h2 id="board-title" data-rise>
           Watch me think.
         </h2>

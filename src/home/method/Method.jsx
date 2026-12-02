@@ -17,7 +17,6 @@ function StepPanel({ step }) {
         </div>
       </div>
       <div className="method__text">
-        <p className="method__name">{step.name}</p>
         <h3 id={`step-${step.key}`}>{step.title}</h3>
         <p className="method__body">{step.body}</p>
       </div>
@@ -34,7 +33,6 @@ export default function Method() {
       <div className="method__pin">
         <div className="method__track">
           <div className="method__intro section-head">
-            <span className="kicker-orb orb orb--learn" aria-hidden="true" />
             <h2 id="method-title" data-rise>
               How I teach you.
             </h2>

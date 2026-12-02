@@ -90,6 +90,11 @@
   letter-spacing: 0;
 }
 
+/* Gaegu sets its apostrophe in a wide box, so "Don't" read as "Don ' t"; tuck the letters in. */
+.hero__tuck {
+  margin-inline: -0.14em;
+}
+
 /* SAI's handwritten answer: a touch larger than the type, nudged right like a note added by hand. */
 .hero__note {
   display: block;
@@ -144,5 +149,20 @@
   }
   .hero__title {
     font-size: 13vw;
+  }
+  /* Stacked, the mark sits centred above the words, so the words centre under it too;
+     left-aligned text under a centred mark read as two layouts at once. */
+  .hero__copy {
+    justify-items: center;
+    text-align: center;
+  }
+  .hero__note {
+    margin-left: 0;
+  }
+  .hero__note-ink svg {
+    margin-inline: auto;
+  }
+  .hero__after {
+    justify-items: center;
   }
 }

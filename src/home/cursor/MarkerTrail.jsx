@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { MARK } from '../brand';
 import { FULL_MOTION } from '../motion';
 import { drawTaps, TAP_LIFETIME_MS } from './inkTap';
+import { createNib } from './nib';
 import './cursor.css';
 
 // The trail walks the four mark colours in order, so a long stroke reads as the logo drawn by hand.
@@ -85,10 +86,8 @@ export default function MarkerTrail() {
 
     const canvas = canvasRef.current;
     const context = canvas.getContext('2d');
-    let points = [];
-    let taps = [];
-    let travelled = 0;
-    let frame = 0;
+    let [points, taps, frame] = [[], [], 0];
+    const nib = createNib();
 
     const resize = () => {
       const ratio = window.devicePixelRatio || 1;
@@ -102,25 +101,26 @@ export default function MarkerTrail() {
     // Draws only while ink is still drying, so an idle page costs zero frames.
     const tick = () => {
       const now = performance.now();
+      const ink = nib.step(now);
+      if (ink) points.push(ink);
       points = points.filter((point) => now - point.time < LIFETIME_MS);
       taps = taps.filter((tap) => now - tap.time < TAP_LIFETIME_MS);
       context.clearRect(0, 0, window.innerWidth, window.innerHeight);
       drawTrail(context, points, now);
       drawTaps(context, taps, now);
-      frame = points.length || taps.length ? requestAnimationFrame(tick) : 0;
+      frame = points.length || taps.length || nib.isChasing() ? requestAnimationFrame(tick) : 0;
     };
 
     const onMove = (event) => {
-      const last = points[points.length - 1];
-      if (last) travelled += Math.hypot(event.clientX - last.x, event.clientY - last.y);
-      points.push({ x: event.clientX, y: event.clientY, time: performance.now(), distance: travelled });
-      if (!frame) frame = requestAnimationFrame(tick);
+      if (points.length) nib.aimAt(event.clientX, event.clientY);
+      else points.push(nib.startAt(event.clientX, event.clientY, performance.now()));
+      frame ||= requestAnimationFrame(tick);
     };
 
     // Same colour the trail is on at this moment, so the tap reads as the same pen.
     const onDown = (event) => {
-      taps.push({ x: event.clientX, y: event.clientY, time: performance.now(), colour: colourAt(travelled) });
-      if (!frame) frame = requestAnimationFrame(tick);
+      taps.push({ x: event.clientX, y: event.clientY, time: performance.now(), colour: colourAt(nib.travelled) });
+      frame ||= requestAnimationFrame(tick);
     };
 
     resize();

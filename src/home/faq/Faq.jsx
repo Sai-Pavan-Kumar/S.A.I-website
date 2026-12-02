@@ -64,7 +64,6 @@ export default function Faq() {
   return (
     <section id="questions" className="faq" aria-labelledby="faq-title" ref={scope}>
       <div className="section-head faq__head">
-        <span className="kicker-orb orb orb--placed" aria-hidden="true" />
         <h2 id="faq-title" className="hand hand-boil" data-rise>
           Ask me anything.
         </h2>

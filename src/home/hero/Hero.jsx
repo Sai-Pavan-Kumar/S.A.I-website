@@ -23,7 +23,9 @@ export default function Hero() {
       <div className="hero__copy">
         <h1 className={written ? 'hero__title hand-boil' : 'hero__title'}>
           <span className="hero__line">
-            <span className="hand">Don't worry.</span>
+            <span className="hand">
+              Don<span className="hero__tuck">'</span>t worry.
+            </span>
           </span>
           <HeroNote onWritten={markWritten} />
         </h1>

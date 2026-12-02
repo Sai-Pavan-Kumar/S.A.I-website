@@ -60,15 +60,6 @@
   width: min(78%, 380px);
 }
 
-.method__name {
-  display: inline-flex;
-  margin-bottom: 20px;
-  color: var(--ink-h-soft);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
 .method__text h3 {
   max-width: 12ch;
   font-weight: 900;
@@ -206,6 +197,44 @@
   .method-card {
     padding: 16px 18px;
     font-size: 15px;
+  }
+
+  /* Stacked, each step reads top to bottom on one centre line, matching the hero: circle,
+     then label, heading and body under it. The display face's poster-tight setting (0.95 line
+     height, 12ch) crammed three short lines together at this size, so it opens up here. */
+  .method__text {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+  .method__art {
+    justify-self: center;
+  }
+  .method__text h3 {
+    max-width: 16ch;
+    font-size: clamp(34px, 7.4vw, 56px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+  .method__body {
+    max-width: 34ch;
+    margin-top: 16px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+}
+
+/* Phones: the circle's step number and card hang off its edges, so the gap to the words grows
+   to keep them from touching the label. */
+@media (max-width: 599px) {
+  .method__panel {
+    gap: 56px;
+  }
+  .method__track {
+    gap: 96px;
+  }
+  .method__body {
+    font-size: 16px;
   }
 }
 

@@ -77,17 +77,15 @@ export default function Story() {
         <Annotation />
       </figure>
 
+      {/* The promise first, then the reason, the way an elder brother says it: he tells you he
+          is with you before he explains why. */}
       <div className="story__text">
-        <h2 id="story-title" data-rise>
-          {/* Broken by meaning, not by width: a lone "you." on its own line reads as an accident. */}
-          I&rsquo;m here
-          <br />
-          for you.
+        <h2 id="story-title" className="hand story__promise" data-rise>
+          I'm here for you.
         </h2>
-        <p className="story__lead">
-          Learning tech alone is hard. Paused videos, copied notes, answers that never made sense.
+        <p className="story__truth">
+          Because learning tech alone is hard. Paused videos, copied notes, answers that never made sense.
         </p>
-        <p>I&rsquo;ll sit with you, draw it out, and explain it again until it clicks.</p>
       </div>
     </section>
   );

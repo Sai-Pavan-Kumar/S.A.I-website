@@ -48,7 +48,6 @@ export default function Lesson() {
   return (
     <section id="lesson" className="lesson" aria-labelledby="lesson-title">
       <div className="section-head lesson__head">
-        <span className="kicker-orb orb orb--build" aria-hidden="true" />
         <h2 id="lesson-title" data-rise>
           Try one with me.
         </h2>
