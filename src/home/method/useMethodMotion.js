@@ -1,5 +1,5 @@
 import { useGSAP } from '@gsap/react';
-import { gsap, FULL_MOTION, WIDE_FULL_MOTION } from '../motion';
+import { gsap, FULL_MOTION, WIDE_FULL_MOTION, settleBetween } from '../motion';
 import { formatCount } from './methodData';
 
 // Each panel's small proof plays when its circle comes into view: ticks land, numbers race, days fill.
@@ -41,7 +41,8 @@ function sideways(scope) {
       start: 'top top',
       end: () => `+=${distance()}`,
       pin: true,
-      scrub: 0.8,
+      // Lenis already smooths the page; a second lag here made the circles trail behind it.
+      scrub: true,
       invalidateOnRefresh: true,
     },
   });
@@ -53,11 +54,24 @@ function sideways(scope) {
     );
     playVisuals(panel, { trigger: panel, containerAnimation: travel, start: 'left 55%', once: true });
   });
+
+  // Stops: the intro, then each panel centred on screen, then the end of the travel.
+  const panels = [...scope.querySelectorAll('.method__panel')];
+  return settleBetween(() => {
+    const { start, end } = travel.scrollTrigger;
+    const trackLeft = track.getBoundingClientRect().left;
+    const centres = panels.map((panel) => {
+      const rect = panel.getBoundingClientRect();
+      return gsap.utils.clamp(start, end, start + rect.left - trackLeft + rect.width / 2 - window.innerWidth / 2);
+    });
+    return [start, ...centres, end];
+  });
 }
 
 // Phones: the panels stack, and each circle swells in as it scrolls up.
 function stacked(scope) {
-  scope.querySelectorAll('.method__panel').forEach((panel) => {
+  const panels = [...scope.querySelectorAll('.method__panel')];
+  panels.forEach((panel) => {
     gsap.from(panel.querySelector('.method__orb'), {
       scale: 0.6,
       rotate: -24,
@@ -65,6 +79,13 @@ function stacked(scope) {
       scrollTrigger: { trigger: panel, start: 'top bottom', end: 'top 30%', scrub: true },
     });
     playVisuals(panel, { trigger: panel, start: 'top 55%', once: true });
+  });
+
+  const pageTop = (element) => element.getBoundingClientRect().top + window.scrollY;
+  return settleBetween(() => {
+    const top = pageTop(scope);
+    const centres = panels.map((panel) => pageTop(panel) + panel.offsetHeight / 2 - window.innerHeight / 2);
+    return [top, ...centres, top + scope.offsetHeight - window.innerHeight];
   });
 }
 
@@ -74,8 +95,8 @@ export default function useMethodMotion(scope) {
       const mm = gsap.matchMedia();
       mm.add({ motion: FULL_MOTION, wide: WIDE_FULL_MOTION }, (context) => {
         if (!context.conditions.motion) return;
-        if (context.conditions.wide) sideways(scope.current);
-        else stacked(scope.current);
+        // The returned cleanup removes the wheel listener when the layout switches or unmounts.
+        return context.conditions.wide ? sideways(scope.current) : stacked(scope.current);
       });
     },
     { scope },

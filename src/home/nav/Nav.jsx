@@ -22,7 +22,7 @@ export default function Nav() {
           </li>
         ))}
       </ul>
-      <a className="nav__cta" href="#join">
+      <a className="button nav__cta" href="#join">
         Join the waitlist
       </a>
     </nav>

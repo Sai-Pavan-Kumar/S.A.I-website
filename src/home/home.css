@@ -93,6 +93,32 @@ html.lenis body {
   word-spacing: -0.1em;
 }
 
+/* Hand-written lines that keep living after they are drawn; see shared/HandBoil. */
+.hand-boil-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.hand-boil {
+  animation: hand-boil 420ms steps(1) infinite;
+}
+@keyframes hand-boil {
+  0% {
+    filter: url('#hand-boil-1');
+  }
+  33% {
+    filter: url('#hand-boil-2');
+  }
+  66% {
+    filter: url('#hand-boil-3');
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hand-boil {
+    animation: none;
+  }
+}
+
 /* A brand circle at any size: the logo's gradient direction, its grain, never flat. */
 .orb {
   position: relative;
@@ -120,26 +146,39 @@ html.lenis body {
   --orb-to: #d92b14;
 }
 
+/* The main action is drawn by the same hand as the board: uneven corners like a marker shape
+   inked in one go, a second loose outline that never quite lines up, and the board font. */
 .home .button {
   position: relative;
   gap: 12px;
   min-height: 56px;
   padding: 0 30px;
-  border-radius: 999px;
+  border-radius: 28px 34px 26px 38px / 34px 26px 36px 28px;
   background: var(--ink-h);
   color: var(--on-ink);
-  font-weight: 500;
+  font-family: var(--hand);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: rotate 300ms var(--ease-calm);
+}
+.home .button::before {
+  content: '';
+  position: absolute;
+  inset: -4px -3px -3px -5px;
+  border: 2px solid var(--ink-h);
+  border-radius: 36px 26px 40px 28px / 26px 38px 28px 34px;
+  rotate: -1.2deg;
+  pointer-events: none;
+  transition: rotate 300ms var(--ease-calm), inset 300ms var(--ease-calm);
 }
 .home .button:hover {
   background: #000000;
+  rotate: -0.6deg;
 }
-.home .button__orb {
-  width: 14px;
-}
-/* Equal padding still looks off: a small dot near the pill's round end reads as pushed right.
-   Sitting the dot on the centre of that curve (radius 28 - dot radius 7) makes it look balanced. */
-.home .button:has(.button__orb) {
-  padding-left: 21px;
+.home .button:hover::before {
+  inset: -6px -5px -5px -7px;
+  rotate: 1deg;
 }
 
 .link-quiet {
@@ -168,6 +207,14 @@ html.lenis body {
   font-size: clamp(44px, 6.4vw, 104px);
   line-height: 0.92;
   letter-spacing: -0.04em;
+}
+/* Section headings written in the marker hand: Gaegu runs small and narrow, so it loses the
+   display face's tight tracking and gains a little size. */
+.section-head h2.hand {
+  font-size: clamp(50px, 7.2vw, 116px);
+  line-height: 0.95;
+  letter-spacing: 0;
+  word-spacing: 0;
 }
 .section-head p {
   max-width: 54ch;

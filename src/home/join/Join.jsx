@@ -31,7 +31,7 @@ export default function Join() {
         <span key={key} className={`signup__orb signup__orb--${key} orb orb--${key}`} aria-hidden="true" />
       ))}
       <div className="signup__content">
-        <h2 id="signup-title" data-rise>
+        <h2 id="signup-title" className="hand" data-rise>
           Save your seat.
         </h2>
         <p className="signup__lead">I&rsquo;m not live yet. Leave your email and I&rsquo;ll write once, when I&rsquo;m ready for you. It&rsquo;s free.</p>

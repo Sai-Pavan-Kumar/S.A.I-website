@@ -17,8 +17,11 @@ function useStoryMotion(scope) {
   useGSAP(
     () => {
       gsap.matchMedia().add(FULL_MOTION, () => {
+        // Plays through once it is in view, instead of following the scroll: tied to scroll, a pause
+        // left the circles stranded half way in.
         const timeline = gsap.timeline({
-          scrollTrigger: { trigger: '.story__figure', start: 'top 80%', end: 'center 45%', scrub: 0.8 },
+          defaults: { duration: 1.1 },
+          scrollTrigger: { trigger: '.story__figure', start: 'top 70%', once: true },
         });
         MARK.circles.forEach((circle) => {
           timeline.from(`.mark__circle--${circle.key}`, { x: ENTER_FROM[circle.key], opacity: 0, ease: 'power3.out' }, 0);

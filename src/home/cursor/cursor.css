@@ -1,0 +1,29 @@
+/* Above every section and the nav, but never catches a click. */
+.marker-trail {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 70;
+}
+
+/* The pointer is the pen that leaves the trail, on buttons and links too, so the whole page feels
+   written on. Hotspot sits on the nib tip. The draggable orb keeps its grab hand, because a pen
+   cannot say "drag me". Pressing swaps to a pen pushed down onto the paper. */
+@media (hover: hover) and (pointer: fine) {
+  .home,
+  .home :is(a, button, summary, label, [role='button']) {
+    cursor: url('/cursor/marker.svg') 6 26, auto;
+  }
+
+  .home:active,
+  .home :active {
+    cursor: url('/cursor/marker-press.svg') 5 27, auto;
+  }
+
+  /* `scale` is its own property, so this press never fights a transform a section animates. */
+  .home :is(a, button, [role='button']):active {
+    scale: 0.96;
+  }
+}

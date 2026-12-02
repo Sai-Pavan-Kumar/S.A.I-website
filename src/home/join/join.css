@@ -58,6 +58,15 @@
   line-height: 0.9;
   letter-spacing: -0.045em;
 }
+/* In the marker hand, still: this is the moment to act, so the words hold steady. Gaegu runs
+   small and narrow, so it drops the tight tracking and gains a little size. */
+.signup__content h2.hand {
+  font-weight: 700;
+  font-size: clamp(58px, 9vw, 148px);
+  line-height: 0.95;
+  letter-spacing: 0;
+  word-spacing: 0;
+}
 
 .signup__lead {
   max-width: 40ch;
@@ -67,12 +76,17 @@
   line-height: 1.5;
 }
 
+/* The message lives under the pill, not inside it: inside, a second line stretched the round
+   capsule into a lumpy oval. */
 .signup__form {
+  width: min(100%, 540px);
+  margin-top: 40px;
+}
+
+.signup__pill {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 10px;
-  width: min(100%, 540px);
-  margin-top: 40px;
   padding: 8px;
   border: 1px solid var(--rule-h);
   border-radius: 999px;
@@ -102,12 +116,14 @@
 }
 
 .signup__message {
-  grid-column: 1 / -1;
-  min-height: 1.5em;
-  padding: 0 20px;
+  margin-top: 12px;
+  padding: 0 28px;
   color: var(--ink-h-soft);
   font-size: 15px;
   text-align: left;
+}
+.signup__message:is([data-tone='error'], [data-tone='invalid'], [data-tone='offline']) {
+  color: #b3321c;
 }
 .signup__message:empty {
   display: none;
@@ -124,7 +140,7 @@
 }
 
 @media (max-width: 599px) {
-  .signup__form {
+  .signup__pill {
     grid-template-columns: 1fr;
     border-radius: 28px;
   }

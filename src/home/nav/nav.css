@@ -58,16 +58,13 @@
   color: var(--ink-h);
 }
 
-.nav__cta {
+/* Same hand-drawn button as the page, sized down for the bar. */
+.home .nav__cta {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
   padding: 0 20px;
-  border-radius: 999px;
-  background: var(--ink-h);
-  color: var(--on-ink);
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 19px;
   text-decoration: none;
 }
 

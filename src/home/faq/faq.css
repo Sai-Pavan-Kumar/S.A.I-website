@@ -11,6 +11,21 @@
   top: 120px;
 }
 
+.faq__underline {
+  width: min(70%, 380px);
+  height: auto;
+  margin-top: -14px;
+  overflow: visible;
+}
+.faq__underline path {
+  fill: none;
+  stroke: #d92b14;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
 .faq__list {
   border-top: 1px solid var(--rule-h);
 }

@@ -157,11 +157,20 @@ function writeRow(planner, row) {
 export function buildBoardPlan(layoutKey) {
   const layout = BOARD_LAYOUTS[layoutKey];
   const planner = createPlanner();
+  const rowEnds = [];
   layout.rows.forEach((row, index) => {
     if (index > 0) planner.lift(ROW_LIFT);
     writeRow(planner, row);
+    rowEnds.push(planner.total);
   });
-  return { width: layout.width, height: layout.height, marks: planner.marks, total: planner.total };
+  return {
+    width: layout.width,
+    height: layout.height,
+    marks: planner.marks,
+    total: planner.total,
+    // Where each written line finishes, as a share of the whole lesson: the places a pause rests.
+    rowEnds: rowEnds.map((end) => end / planner.total),
+  };
 }
 
 // One handwritten line, sized to fit its own words, for notes outside the board (the hero).

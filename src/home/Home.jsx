@@ -13,6 +13,8 @@ import Faq from './faq/Faq';
 import Join from './join/Join';
 import Footer from './footer/Footer';
 import MarkFlight from './flight/MarkFlight';
+import MarkerTrail from './cursor/MarkerTrail';
+import HandBoil from './shared/HandBoil';
 import { gsap, useSmoothScroll, riseOnEnter, FULL_MOTION } from './motion';
 
 export default function Home() {
@@ -31,6 +33,7 @@ export default function Home() {
   return (
     <div className="home" ref={scope}>
       <div className="home__texture" aria-hidden="true" />
+      <HandBoil />
       <Nav />
       <Hero />
       <main>
@@ -45,6 +48,7 @@ export default function Home() {
       <Footer />
       {/* Last, so its scroll trigger is measured after every section's pin is in place. */}
       <MarkFlight />
+      <MarkerTrail />
     </div>
   );
 }

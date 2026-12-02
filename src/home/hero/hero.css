@@ -82,6 +82,13 @@
 .hero__line > span {
   display: inline-block;
 }
+/* The marker hand for the headline too, so both lines read as SAI writing to you. Gaegu only
+   ships in bold and runs small and narrow, hence no negative tracking and a slight size lift. */
+.hero__line > .hand {
+  font-size: 1.12em;
+  font-weight: 700;
+  letter-spacing: 0;
+}
 
 /* SAI's handwritten answer: a touch larger than the type, nudged right like a note added by hand. */
 .hero__note {

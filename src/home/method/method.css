@@ -213,7 +213,10 @@
    On phones the glass turns solid paper: the same look at rest, almost no cost. */
 @media (max-width: 899px) {
   .method-card {
-    background: var(--ground);
     backdrop-filter: none;
+  }
+  /* The board card keeps its dark slate; paper behind its white chalk made it unreadable. */
+  .method-card:not(.method-card--board) {
+    background: var(--ground);
   }
 }

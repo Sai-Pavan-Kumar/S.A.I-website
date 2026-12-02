@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useGSAP } from '@gsap/react';
+import { gsap, FULL_MOTION } from '../motion';
 import { FAQ } from '../../site/faq/faqData';
 import './faq.css';
 
@@ -37,15 +39,38 @@ function FaqItem({ question, answer, index, open, onToggle }) {
   );
 }
 
+// SAI underlines the invitation by hand once it is in view, the way a senior would on a whiteboard.
+function useUnderline(scope) {
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(FULL_MOTION, () => {
+        gsap.from('.faq__underline path', {
+          strokeDashoffset: 1,
+          duration: 0.9,
+          delay: 0.5,
+          ease: 'power2.inOut',
+          scrollTrigger: { trigger: '.faq__underline', start: 'top 85%', once: true },
+        });
+      });
+    },
+    { scope },
+  );
+}
+
 export default function Faq() {
   const [openIndex, setOpenIndex] = useState(0);
+  const scope = useRef(null);
+  useUnderline(scope);
   return (
-    <section id="questions" className="faq" aria-labelledby="faq-title">
+    <section id="questions" className="faq" aria-labelledby="faq-title" ref={scope}>
       <div className="section-head faq__head">
         <span className="kicker-orb orb orb--placed" aria-hidden="true" />
-        <h2 id="faq-title" data-rise>
+        <h2 id="faq-title" className="hand hand-boil" data-rise>
           Ask me anything.
         </h2>
+        <svg className="faq__underline hand-boil" viewBox="0 0 300 24" aria-hidden="true" focusable="false">
+          <path pathLength="1" d="M4 15 C 60 8, 120 6, 180 10 S 270 16, 296 9" />
+        </svg>
         <p>Short, honest answers.</p>
       </div>
 

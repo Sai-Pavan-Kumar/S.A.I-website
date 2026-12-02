@@ -1,5 +1,5 @@
 import { useGSAP } from '@gsap/react';
-import { gsap, ScrollTrigger, FULL_MOTION, WIDE_FULL_MOTION } from '../motion';
+import { gsap, settleBetween, ScrollTrigger, FULL_MOTION, WIDE_FULL_MOTION } from '../motion';
 import { createOrbField, supportsWebGL } from './orbField';
 import { markState } from '../flight/markState';
 
@@ -79,11 +79,14 @@ function arrive(field) {
 
 // Scrolling on, the circles part and the hollow centre opens, as if the mark makes room for you.
 // The pin is short and the circles stay drawn, so the next section follows without an empty screen.
+// Pinned, a pause mid-turn left the mark half rolled, so the pin settles to its start or its end.
 function partOnScroll(field, scope, pin) {
-  gsap
-    .timeline({ scrollTrigger: { trigger: scope, start: 'top top', end: pin ? '+=50%' : 'bottom top', scrub: 1, pin } })
+  const turn = gsap
+    .timeline({ scrollTrigger: { trigger: scope, start: 'top top', end: pin ? '+=50%' : 'bottom top', scrub: true, pin } })
     // A quarter turn: each circle rolls into its neighbour's place, the mark never changes size.
     .to(field.state, { spin: Math.PI / 2, ease: 'power1.inOut', onUpdate: () => (markState.spin = field.state.spin) }, 0);
+  if (!pin) return () => {};
+  return settleBetween(() => [turn.scrollTrigger.start, turn.scrollTrigger.end]);
 }
 
 export default function useHeroMotion(scope, stageRef) {
@@ -96,8 +99,9 @@ export default function useHeroMotion(scope, stageRef) {
         const { field, stop } = startField(stageRef.current, scope.current);
         const letGo = makeGrabbable(field, scope.current.querySelector('.hero__grab'));
         arrive(field);
-        partOnScroll(field, scope.current, context.conditions.wide);
+        const stopSettling = partOnScroll(field, scope.current, context.conditions.wide);
         return () => {
+          stopSettling();
           letGo();
           stop();
         };

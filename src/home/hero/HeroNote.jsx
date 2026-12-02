@@ -12,7 +12,7 @@ const makeNotePlan = () => buildNotePlan(NOTE, NOTE_SIZE, '#0636d9');
 
 // The reassurance is handwritten by SAI in blue pen, with the same strokes the board uses,
 // so the first thing a visitor sees is a senior writing to them.
-export default function HeroNote() {
+export default function HeroNote({ onWritten }) {
   const holder = useRef(null);
   const { plan, failed } = useHandPlan(makeNotePlan);
 
@@ -31,9 +31,10 @@ export default function HeroNote() {
       delay: 0.9,
       ease: 'power1.inOut',
       onUpdate: () => inkTo(svg, plan, pen.progress),
+      onComplete: () => onWritten?.(),
     });
     return () => tween.kill();
-  }, [plan]);
+  }, [plan, onWritten]);
 
   return (
     <span className="hero__note">

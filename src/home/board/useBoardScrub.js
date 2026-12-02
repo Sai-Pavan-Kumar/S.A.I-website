@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { gsap, ScrollTrigger, FULL_MOTION, REDUCED_MOTION, WIDE_FULL_MOTION } from '../motion';
+import { gsap, ScrollTrigger, settleBetween, FULL_MOTION, REDUCED_MOTION, WIDE_FULL_MOTION } from '../motion';
 import { buildBoardPlan } from './boardScript';
 import { HAND_FONT } from './penWriting';
 import { inkTo } from './inkTo';
@@ -48,14 +48,16 @@ export function useBoardScrub(scopeRef, plan) {
     media.add(REDUCED_MOTION, () => write(1));
     media.add(WIDE_FULL_MOTION, () => {
       write(0);
-      ScrollTrigger.create({
+      const pen = ScrollTrigger.create({
         trigger: scope.querySelector('.board__stage'),
         start: 'center center',
         end: '+=190%',
         pin: true,
-        scrub: 0.5,
+        scrub: true,
         onUpdate: (self) => write(self.progress),
       });
+      // A pause mid-word left half a letter on the board; the pen finishes the line it is on.
+      return settleBetween(() => [pen.start, ...plan.rowEnds.map((share) => pen.start + share * (pen.end - pen.start))]);
     });
     media.add(`${FULL_MOTION} and (max-width: 899px)`, () => {
       write(0);
@@ -63,7 +65,7 @@ export function useBoardScrub(scopeRef, plan) {
         trigger: svg,
         start: 'top 85%',
         end: 'bottom 35%',
-        scrub: 0.5,
+        scrub: true,
         onUpdate: (self) => write(self.progress),
       });
     });
